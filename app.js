@@ -10,11 +10,11 @@
   var VIEWS = ['overview', 'ideas', 'story', 'pilot', 'experiments', 'decisions', 'production'];
   var VIEW_LABELS = {
     overview: 'Overview',
-    ideas: 'Ideas',
+    ideas: 'Ideas Desk',
     story: 'Story Lab',
-    pilot: 'Pilot Lab',
+    pilot: 'Pilot Development',
     experiments: 'Experiments',
-    decisions: 'Decisions',
+    decisions: 'Editorial Decisions',
     production: 'Production'
   };
 
@@ -406,8 +406,8 @@
 
   function renderOverview() {
     var wrap = el('section', { 'aria-labelledby': 'ff-overview-h' });
-    wrap.appendChild(el('h1', { id: 'ff-overview-h' }, ['FrameForge Studio']));
-    wrap.appendChild(el('p', null, ['A local, offline development tracker for short-form drama concepts, pilots, manual experiments, and production rights checks. No network calls, no AI generation — all figures are simulated, manually entered, or illustrative unless stated otherwise.']));
+    wrap.appendChild(el('h1', { id: 'ff-overview-h' }, ['Advance the next story.']));
+    wrap.appendChild(el('p', null, ['A local studio for taking short-form stories from first spark to a production-ready decision. Drafts and checks stay in this browser; no network call or AI generation is involved.']));
 
     var grid = el('div', { style: 'display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px;' });
 
@@ -423,12 +423,12 @@
       return c;
     }
 
-    grid.appendChild(card('Ideas (' + state.ideas.length + ')', 'Browse and search concept ideas.', 'ideas'));
-    grid.appendChild(card('Story Lab', 'Generate a deterministic pitch draft.', 'story'));
-    grid.appendChild(card('Pilot Lab', 'Beats, shots, and a simulated queue.', 'pilot'));
-    grid.appendChild(card('Experiments (' + state.experiments.length + ')', 'Manual metric entry and scoring.', 'experiments'));
-    grid.appendChild(card('Decisions (' + state.decisions.length + ')', 'Approve, hold, or kill history.', 'decisions'));
-    grid.appendChild(card('Production (' + state.production.length + ')', 'Rights checks and stage tracking.', 'production'));
+    grid.appendChild(card('Ideas Desk ( + state.ideas.length + ')', 'Shape the premise before it becomes a plan.', 'ideas'));
+    grid.appendChild(card('Story Lab', 'Draft a clear, deterministic pitch.', 'story'));
+    grid.appendChild(card('Pilot Lab', 'Turn a premise into beats, shots, and a pilot bundle.', 'pilot'));
+    grid.appendChild(card('Experiments (' + state.experiments.length + ')', 'Read the signal from manually logged channel tests.', 'experiments'));
+    grid.appendChild(card('Decisions (' + state.decisions.length + ')', 'Record what advances, pauses, or ends.', 'decisions'));
+    grid.appendChild(card('Production (' + state.production.length + ')', 'Move forward when the rights record is ready.', 'production'));
 
     wrap.appendChild(grid);
     return wrap;
@@ -436,7 +436,7 @@
 
   function renderIdeas() {
     var wrap = el('section', { 'aria-labelledby': 'ff-ideas-h' });
-    wrap.appendChild(el('h1', { id: 'ff-ideas-h' }, ['Ideas']));
+    wrap.appendChild(el('h1', { id: 'ff-ideas-h' }, ['Ideas Desk']));
 
     var searchWrap = el('div', { style: 'margin:12px 0;' });
     var searchInput = el('input', {
@@ -550,7 +550,7 @@
 
   function renderPilot() {
     var wrap = el('section', { 'aria-labelledby': 'ff-pilot-h' });
-    wrap.appendChild(el('h1', { id: 'ff-pilot-h' }, ['Pilot Lab']));
+    wrap.appendChild(el('h1', { id: 'ff-pilot-h' }, ['Pilot Development']));
 
     var idea = findIdea(state.pilot.ideaId);
     wrap.appendChild(el('p', null, []));
@@ -595,14 +595,14 @@
     });
     wrap.appendChild(tplList);
 
-    var queueHeader = el('h2', { style: 'font-size:16px;margin-top:18px;display:flex;align-items:center;' }, ['Render Queue']);
+    var queueHeader = el('h2', { style: 'font-size:16px;margin-top:18px;display:flex;align-items:center;' }, ['Development Queue']);
     queueHeader.appendChild(simulatedBadge());
     wrap.appendChild(queueHeader);
     wrap.appendChild(el('p', { style: 'font-size:13px;color:#555;' }, [
       'Clicking "Run queue simulation" only advances a local state counter through named stages. No video is rendered and no external process is invoked.'
     ]));
 
-    var runBtn = el('button', { type: 'button', id: 'ff-run-queue', style: 'padding:8px 14px;border:1px solid #111;background:#111;color:#fff;border-radius:6px;cursor:pointer;' }, ['Run queue simulation']);
+    var runBtn = el('button', { type: 'button', id: 'ff-run-queue', style: 'padding:8px 14px;border:1px solid #111;background:#111;color:#fff;border-radius:6px;cursor:pointer;' }, ['Develop locally']);
     wrap.appendChild(runBtn);
 
     var queueStatus = el('div', { id: 'ff-queue-status', style: 'margin-top:10px;font-size:13px;' }, ['Queue idle.']);
@@ -734,10 +734,10 @@
 
   function renderDecisions() {
     var wrap = el('section', { 'aria-labelledby': 'ff-dec-h' });
-    wrap.appendChild(el('h1', { id: 'ff-dec-h' }, ['Decisions']));
+    wrap.appendChild(el('h1', { id: 'ff-dec-h' }, ['Editorial Decisions']));
 
     if (state.decisions.length === 0) {
-      wrap.appendChild(el('p', { style: 'color:#666;' }, ['No decisions recorded yet.']));
+      wrap.appendChild(el('p', { style: 'color:#666;' }, ['No decisions recorded yet. The decision room is ready when your evidence is.']));
       return wrap;
     }
 
@@ -770,7 +770,7 @@
     h1.appendChild(illustrativeBadge());
     wrap.appendChild(h1);
     wrap.appendChild(el('p', { style: 'font-size:13px;color:#555;' }, [
-      'Rights checks are illustrative placeholders for a legal/compliance workflow, not verified legal advice. Use Tab/Enter/Space to operate the board with a keyboard.'
+      'Rights checks are illustrative placeholders for a legal and compliance workflow, not legal advice. Use Tab, Enter, or Space to move through the board.'
     ]));
 
     state.production.forEach(function (item) {
