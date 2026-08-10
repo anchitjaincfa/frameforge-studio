@@ -172,7 +172,8 @@
     if (!obj || typeof obj !== 'object') return false;
     if (obj.version !== STATE_VERSION) return false;
     if (!Array.isArray(obj.ideas)) return false;
-    if (!obj.pilot || typeof obj.pilot !== 'object') return false;
+    if (!obj.pilot || typeof obj.pilot !== "object") return false;
+    if (!Array.isArray(obj.pilot.beats) || !Array.isArray(obj.pilot.shots) || !Array.isArray(obj.pilot.promptTemplates)) return false;
     if (!Array.isArray(obj.experiments)) return false;
     if (!Array.isArray(obj.decisions)) return false;
     if (!Array.isArray(obj.production)) return false;
@@ -336,7 +337,7 @@
       Object.keys(attrs).forEach(function (k) {
         if (k === 'class') node.className = attrs[k];
         else if (k === 'html') node.innerHTML = attrs[k];
-        else node.setAttribute(k, attrs[k]);
+        else if (attrs[k] !== undefined && attrs[k] !== null) node.setAttribute(k, attrs[k]);
       });
     }
     if (children) {
@@ -374,7 +375,7 @@
       production: renderProduction
     };
     var fn = renderers[currentView] || renderOverview;
-    app.appendChild(fn());
+    try { app.appendChild(fn()); } catch (error) { app.textContent = "This view could not render from the current local state. Use the help drawer to reset or import a valid export."; }
     renderNav();
     renderSidebar();
   }
@@ -398,25 +399,7 @@
   }
 
   function renderSidebar() {
-    var sb = document.getElementById('sidebar');
-    if (!sb) return;
-    sb.innerHTML = '';
-    var h = el('h3', { style: 'margin:0 0 8px;font-size:13px;text-transform:uppercase;color:#666;' }, ['Quick Stats']);
-    var stats = [
-      ['Ideas', state.ideas.length],
-      ['Experiments', state.experiments.length],
-      ['Decisions', state.decisions.length],
-      ['Production items', state.production.length]
-    ];
-    var ul = el('ul', { style: 'list-style:none;margin:0;padding:0;font-size:13px;' });
-    stats.forEach(function (s) {
-      ul.appendChild(el('li', { style: 'display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #eee;' }, [
-        el('span', null, [s[0]]),
-        el('strong', null, [String(s[1])])
-      ]));
-    });
-    sb.appendChild(h);
-    sb.appendChild(ul);
+    return;
   }
 
   // ---------- Views ----------
