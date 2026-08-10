@@ -570,7 +570,7 @@
     wrap.appendChild(el('h1', { id: 'ff-pilot-h' }, ['Pilot Lab']));
 
     var idea = findIdea(state.pilot.ideaId);
-    wrap.appendChild(el('p', null: undefined));
+    wrap.appendChild(el('p', null, []));
     var meta = el('p', { style: 'color:#555;' }, [
       'Pilot concept: ' + (idea ? esc(idea.title) : 'Unknown idea') + ' \u00b7 ' + state.pilot.durationSeconds + ' seconds'
     ]);
