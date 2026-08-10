@@ -425,9 +425,9 @@
 
     grid.appendChild(card('Ideas Desk (' + state.ideas.length + ')', 'Shape the premise before it becomes a plan.', 'ideas'));
     grid.appendChild(card('Story Lab', 'Draft a clear, deterministic pitch.', 'story'));
-    grid.appendChild(card('Pilot Lab', 'Turn a premise into beats, shots, and a pilot bundle.', 'pilot'));
+    grid.appendChild(card('Pilot Development', 'Turn a premise into beats, shots, and a pilot bundle.', 'pilot'));
     grid.appendChild(card('Experiments (' + state.experiments.length + ')', 'Read the signal from manually logged channel tests.', 'experiments'));
-    grid.appendChild(card('Decisions (' + state.decisions.length + ')', 'Record what advances, pauses, or ends.', 'decisions'));
+    grid.appendChild(card('Editorial Decisions (' + state.decisions.length + ')', 'Record what advances, pauses, or ends.', 'decisions'));
     grid.appendChild(card('Production (' + state.production.length + ')', 'Move forward when the rights record is ready.', 'production'));
 
     wrap.appendChild(grid);
@@ -442,7 +442,7 @@
     var searchInput = el('input', {
       type: 'search',
       id: 'ff-idea-search',
-      placeholder: 'Search ideas by title, genre, or logline\u2026',
+      placeholder: 'Find a title, genre, or logline\u2026',
       'aria-label': 'Search ideas',
       style: 'width:100%;max-width:420px;padding:8px 10px;border:1px solid #ccc;border-radius:6px;font-size:14px;'
     });
@@ -599,13 +599,13 @@
     queueHeader.appendChild(simulatedBadge());
     wrap.appendChild(queueHeader);
     wrap.appendChild(el('p', { style: 'font-size:13px;color:#555;' }, [
-      'Clicking "Run queue simulation" only advances a local state counter through named stages. No video is rendered and no external process is invoked.'
+      'Clicking "Develop locally" only advances a local state counter through named stages. No video is rendered and no external process is invoked.'
     ]));
 
     var runBtn = el('button', { type: 'button', id: 'ff-run-queue', style: 'padding:8px 14px;border:1px solid #111;background:#111;color:#fff;border-radius:6px;cursor:pointer;' }, ['Develop locally']);
     wrap.appendChild(runBtn);
 
-    var queueStatus = el('div', { id: 'ff-queue-status', style: 'margin-top:10px;font-size:13px;' }, ['Queue idle.']);
+    var queueStatus = el('div', { id: 'ff-queue-status', style: 'margin-top:10px;font-size:13px;' }, ['Queue ready.']);
     wrap.appendChild(queueStatus);
 
     var stages = ['queued', 'ingesting shots', 'assembling beats', 'applying templates', 'packaging pilot bundle', 'complete (simulated)'];
