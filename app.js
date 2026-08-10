@@ -423,7 +423,7 @@
       return c;
     }
 
-    grid.appendChild(card('Ideas Desk ( + state.ideas.length + ')', 'Shape the premise before it becomes a plan.', 'ideas'));
+    grid.appendChild(card('Ideas Desk (' + state.ideas.length + ')', 'Shape the premise before it becomes a plan.', 'ideas'));
     grid.appendChild(card('Story Lab', 'Draft a clear, deterministic pitch.', 'story'));
     grid.appendChild(card('Pilot Lab', 'Turn a premise into beats, shots, and a pilot bundle.', 'pilot'));
     grid.appendChild(card('Experiments (' + state.experiments.length + ')', 'Read the signal from manually logged channel tests.', 'experiments'));
