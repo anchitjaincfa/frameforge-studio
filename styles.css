@@ -131,7 +131,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   line-height:1.4;
   text-transform:uppercase;
 }
-.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.menu-button{display:none!important}
 .primary-button,.ghost-button,.danger-button{
   min-height:36px;
   padding:9px 14px;
